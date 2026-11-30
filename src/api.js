@@ -6,7 +6,9 @@ import {
   deleteScheduleFromSupabase,
 } from './lib/historyStore';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? 'http://localhost:8000' : '');
 
 export async function sendChatMessage(message, timezone, workspace) {
   const response = await fetch(`${API_BASE_URL}/api/chat`, {
